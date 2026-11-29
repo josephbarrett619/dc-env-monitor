@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: dc-env-monitor
+    static_configs:
+      - targets:
+          - dc-env-monitor:9108

@@ -1,0 +1,66 @@
+# Example lab configuration. All sensors here are simulated.
+# Swap a sensor to type: snmp and add host plus OIDs to poll real hardware.
+
+server:
+  listen_host: 0.0.0.0
+  listen_port: 9108
+  poll_interval_seconds: 15
+
+alerts:
+  temperature_c:
+    warning: 27
+    critical: 32
+  humidity_pct:
+    warning_low: 20
+    critical_low: 10
+    warning_high: 70
+    critical_high: 80
+  hysteresis:
+    temperature_c: 0.5
+    humidity_pct: 2.0
+
+sensors:
+  - id: lab-rack-a-inlet
+    name: lab-rack-a-inlet
+    type: simulated
+    location: Lab Rack A inlet
+    base_temp_c: 22.0
+    base_humidity_pct: 45.0
+    phase: 0.0
+  - id: lab-rack-a-outlet
+    name: lab-rack-a-outlet
+    type: simulated
+    location: Lab Rack A outlet
+    base_temp_c: 26.5
+    base_humidity_pct: 40.0
+    phase: 0.8
+  - id: lab-rack-b-inlet
+    name: lab-rack-b-inlet
+    type: simulated
+    location: Lab Rack B inlet
+    base_temp_c: 21.5
+    base_humidity_pct: 47.0
+    phase: 2.1
+  - id: lab-pdu-1
+    name: lab-pdu-1
+    type: simulated
+    location: Lab PDU 1
+    base_temp_c: 24.0
+    base_humidity_pct: 42.0
+    phase: 3.4
+
+# SNMP example (disabled). Replace host and OIDs with values from your device manual.
+# ENTITY-SENSOR-MIB and vendor MIBs vary; confirm units. If the device reports
+# tenths of a degree, set temperature_scale: 0.1.
+#
+# - id: room-crac-1
+#   name: room-crac-1
+#   type: snmp
+#   location: Lab CRAC 1
+#   host: 192.0.2.10
+#   community: public
+#   port: 161
+#   timeout_seconds: 2
+#   temperature_oid: 1.3.6.1.4.1.674.10892.5.4.700.20.1.6.1.1
+#   humidity_oid: 1.3.6.1.4.1.674.10892.5.4.700.20.1.6.1.2
+#   temperature_scale: 0.1

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dc-env-monitor"
+version = "0.1.0"
+description = "Personal lab data center environmental monitor with Prometheus metrics and threshold alerts."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Joseph Barrett" }]
+requires-python = ">=3.11"
+dependencies = [
+    "prometheus-client>=0.21.0",
+    "PyYAML>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+
+[project.scripts]
+dc-env-monitor = "dc_env_monitor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/josephbarrett619/dc-env-monitor"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
